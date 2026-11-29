@@ -1,0 +1,15 @@
+/Client/Library
+/Client/Logs
+/Client/Temp
+/Client/UserSettings
+/Client/obj
+/.idea
+
+
+/Server/src/obj
+/Server/src/bin
+
+
+.vsconfig
+.vs/
+.vscode/
