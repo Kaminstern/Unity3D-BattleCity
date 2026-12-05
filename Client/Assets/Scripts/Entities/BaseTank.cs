@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Client.Components;
 using UnityEngine;
 
 namespace Client.Entities
@@ -24,6 +25,13 @@ namespace Client.Entities
 
         // 物理
         protected Rigidbody rigidbody;
+
+        // 炮弹CD时间
+        public float fireCd = 0.5f;
+        // 上次发射炮弹的时间
+        public float lastFireTime = 0;
+
+        public float hp = 100;
 
         public void Start()
         {
@@ -52,8 +60,37 @@ namespace Client.Entities
 
             // 炮塔炮管
             turret = skin.transform.Find("Turret");
-            gun = skin.transform.Find("Gun");
-            firePoint = skin.transform.Find("FirePoint");
+            gun = turret.transform.Find("Gun");
+            firePoint = gun.transform.Find("FirePoint");
+        }
+
+        // 发射炮弹
+        public Bullet Fire()
+        {
+            // 已经死亡
+            if (IsDie())
+            {
+                return null;
+            }
+
+            // 产生炮弹
+            GameObject bulletObj = new GameObject("bullet");
+            Bullet bullet = bulletObj.AddComponent<Bullet>();
+            bullet.Init();
+            bullet.tank = this;
+
+            // 位置
+            bullet.transform.position = firePoint.position;
+            bullet.transform.rotation = firePoint.rotation;
+
+            // 更新时间
+            lastFireTime = Time.time;
+            return bullet;
+        }
+
+        public bool IsDie()
+        {
+            return hp <= 0;
         }
     }
 }

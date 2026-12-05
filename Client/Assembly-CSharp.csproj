@@ -59,6 +59,7 @@
     <Compile Include="Assets\Scripts\Generated\NotepadMsg.cs" />
     <Compile Include="Assets\Scripts\Components\CameraFollow.cs" />
     <Compile Include="Assets\Scripts\Entities\CtrlTank.cs" />
+    <Compile Include="Assets\Scripts\Components\Bullet.cs" />
     <Compile Include="Assets\Scripts\Frameworks\ByteArray.cs" />
     <Compile Include="Assets\Scripts\Frameworks\MsgBase.cs" />
     <Compile Include="Assets\Scripts\Entities\BaseTank.cs" />
