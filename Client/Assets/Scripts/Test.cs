@@ -10,11 +10,13 @@ namespace Client
             GameObject tankObj = new GameObject("myTank");
             CtrlTank ctrlTank = tankObj.AddComponent<CtrlTank>();
             ctrlTank.Init("tankPrefab");
+            // 相机
+            tankObj.AddComponent<CameraFollow>();
         }
 
         void Update()
         {
-            
+
         }
     }
 }
