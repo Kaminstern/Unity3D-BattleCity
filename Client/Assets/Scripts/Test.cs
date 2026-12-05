@@ -1,3 +1,4 @@
+using Client.Entities;
 using UnityEngine;
 
 namespace Client
@@ -6,8 +7,9 @@ namespace Client
     {
         void Start()
         {
-            GameObject skinRes = ResManager.LoadPrefab("tankPrefab");
-            GameObject skin = (GameObject)Instantiate(skinRes);
+            GameObject tankObj = new GameObject("myTank");
+            CtrlTank ctrlTank = tankObj.AddComponent<CtrlTank>();
+            ctrlTank.Init("tankPrefab");
         }
 
         void Update()
