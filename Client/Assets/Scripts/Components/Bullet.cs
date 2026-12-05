@@ -46,6 +46,11 @@ namespace Client.Components
             {
                 return;
             }
+            // 打到其它坦克
+            if(hitTank != null)
+            {
+                hitTank.Attacked(35);
+            }
             // 显示爆炸效果
             GameObject explode = ResManager.LoadPrefab("fire");
             GameObject fx = Instantiate(explode, transform.position, transform.rotation);

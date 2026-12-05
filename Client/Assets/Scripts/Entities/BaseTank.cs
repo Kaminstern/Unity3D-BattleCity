@@ -88,6 +88,24 @@ namespace Client.Entities
             return bullet;
         }
 
+        // 被攻击
+        public void Attacked(float att)
+        {
+            if (IsDie())
+            {
+                return;
+            }
+
+            hp -= att;
+            if (IsDie())
+            {
+                // 显示焚烧效果
+                GameObject obj = ResManager.LoadPrefab("explosion");
+                GameObject explosion = Instantiate(obj, transform.position, transform.rotation);
+                explosion.transform.SetParent(transform);
+            }
+        }
+
         public bool IsDie()
         {
             return hp <= 0;
