@@ -13,6 +13,9 @@ namespace Client.Entities
         // 移动速度
         public float speed = 3f;
 
+        // 物理
+        protected Rigidbody rigidbody;
+
         public void Start()
         {
 
@@ -25,11 +28,18 @@ namespace Client.Entities
 
         public virtual void Init(string skinPath)
         {
+            // 皮肤
             GameObject skinRes = ResManager.LoadPrefab(skinPath);
             skin = (GameObject)Instantiate(skinRes);
             skin.transform.parent = this.transform;
             skin.transform.localPosition = Vector3.zero;
             skin.transform.localEulerAngles = Vector3.zero;
+
+            // 物理
+            rigidbody = gameObject.AddComponent<Rigidbody>();
+            BoxCollider boxCollider = gameObject.AddComponent<BoxCollider>();
+            boxCollider.center = new Vector3(0, 2.5f, 1.47f);
+            boxCollider.size = new Vector3(7, 5, 12);
         }
     }
 }
