@@ -13,6 +13,15 @@ namespace Client.Entities
         // 移动速度
         public float speed = 3f;
 
+        // 炮台旋转速度
+        public float turretSpeed = 30f;
+        // 炮塔
+        public Transform turret;
+        // 炮管
+        public Transform gun;
+        // 发射炮
+        public Transform firePoint;
+
         // 物理
         protected Rigidbody rigidbody;
 
@@ -40,6 +49,11 @@ namespace Client.Entities
             BoxCollider boxCollider = gameObject.AddComponent<BoxCollider>();
             boxCollider.center = new Vector3(0, 2.5f, 1.47f);
             boxCollider.size = new Vector3(7, 5, 12);
+
+            // 炮塔炮管
+            turret = skin.transform.Find("Turret");
+            gun = skin.transform.Find("Gun");
+            firePoint = skin.transform.Find("FirePoint");
         }
     }
 }

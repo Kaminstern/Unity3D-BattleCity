@@ -1,4 +1,5 @@
 using Client.Entities;
+using Client.Components;
 using UnityEngine;
 
 namespace Client

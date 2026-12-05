@@ -11,6 +11,9 @@ namespace Client.Entities
             base.Update();
             // 移动控制
             MoveUpdate();
+
+            // 炮塔控制
+            TurretUpdate();
         }
 
         // 移动控制
@@ -24,6 +27,24 @@ namespace Client.Entities
             float y = Input.GetAxis("Vertical");
             Vector3 s = y * transform.forward * speed * Time.deltaTime;
             transform.position += s;
+        }
+
+        public void TurretUpdate()
+        {
+            // 获得轴向
+            float axis = 0;
+            if (Input.GetKey(KeyCode.Q))
+            {
+                axis = -1;
+            }else if (Input.GetKey(KeyCode.E))
+            {
+                axis = 1;
+            }
+
+            // 旋转角度
+            Vector3 le = turret.localEulerAngles;
+            le.y += axis*Time.deltaTime*turretSpeed;
+            turret.localEulerAngles = le;
         }
     }
 }
