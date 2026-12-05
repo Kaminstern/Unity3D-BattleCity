@@ -35,13 +35,40 @@ namespace Client.UI
         // 打开面板
         public static void Open<T>(params Object[] para) where T : BasePanel
         {
-            
+            // 已经打开
+            string name = typeof(T).ToString();
+            if (panels.ContainsKey(name))
+            {
+                return;
+            }
+
+            // 组件
+            BasePanel panel = root.gameObject.AddComponent<T>();
+            panel.OnInit();
+            panel.Init();
+
+            // 父容器
+            Transform layer = layers[panel.layer];
+            panel.skin.transform.SetParent(layer, false);
+            // 列表
+            panels.Add(name, panel);
+            // OnShow
+            panel.OnShow(para);
         }
 
         // 关闭面板
         public static void Close(string name)
         {
-            
+            // 没有打开
+            if (!panels.ContainsKey(name))
+            {
+                return;
+            }
+            BasePanel panel = panels[name];
+            panel.OnClose();
+            panels.Remove(name);
+            GameObject.Destroy(panel.skin);
+            Component.Destroy(panel);
         }
 
     }
