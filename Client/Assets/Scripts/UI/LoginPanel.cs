@@ -40,7 +40,7 @@ namespace Client.UI
             registerBtn.onClick.AddListener(OnRegisterClick);
 
             // 网络协议监听
-            NetManager.AddMsgListener("MsgLogin", OnMsgLogin);
+            NetManager.AddMsgListener(typeof(MsgLogin).FullName, OnMsgLogin);
 
             // 网络事件监听
             NetManager.AddEventListener(NetEvent.ConnectSucc, OnConnectSucc);
@@ -54,7 +54,7 @@ namespace Client.UI
         public override void OnClose()
         {
             // 网络协议监听
-            NetManager.RemoveMsgListener("MsgLogin", OnMsgLogin);
+            NetManager.RemoveMsgListener(typeof(MsgLogin).FullName, OnMsgLogin);
 
             // 网络事件监听
             NetManager.RemoveEventListener(NetEvent.ConnectSucc, OnConnectSucc);
@@ -97,6 +97,9 @@ namespace Client.UI
                 ctrlTank.Init("tankPrefab");
                 // 添加相机
                 tankObj.AddComponent<CameraFollow>();
+
+                // 设置id
+                GameMain.id = msg.Id;
                 // 关闭登录界面
                 Close();
             }

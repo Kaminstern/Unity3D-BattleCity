@@ -42,12 +42,12 @@ namespace Client.UI
             closeBtn.onClick.AddListener(OnCloseClick);
 
             // 网络协议监听
-            NetManager.AddMsgListener("MsgRegister", OnMsgRegister);
+            NetManager.AddMsgListener(typeof(MsgRegister).FullName, OnMsgRegister);
         }
 
         public override void OnClose()
         {
-            NetManager.RemoveMsgListener("MsgRegister", OnMsgRegister);
+            NetManager.RemoveMsgListener(typeof(MsgRegister).FullName, OnMsgRegister);
         }
 
         // 按下注册按钮

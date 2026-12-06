@@ -68,6 +68,7 @@
     <Compile Include="Assets\Scripts\UI\BasePanel.cs" />
     <Compile Include="Assets\Scripts\Entities\BaseTank.cs" />
     <Compile Include="Assets\Scripts\Generated\LoginMsg.cs" />
+    <Compile Include="Assets\Scripts\GameMain.cs" />
     <Compile Include="Assets\Scripts\UI\LoginPanel.cs" />
     <Compile Include="Assets\Scripts\Generated\SysMsg.cs" />
     <Compile Include="Assets\Scripts\Test.cs" />
