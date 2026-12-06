@@ -33,7 +33,7 @@ namespace Client.UI
         }
 
         // 打开面板
-        public static void Open<T>(params Object[] para) where T : BasePanel
+        public static void Open<T>(params object[] para) where T : BasePanel
         {
             // 已经打开
             string name = typeof(T).ToString();
@@ -70,6 +70,5 @@ namespace Client.UI
             GameObject.Destroy(panel.skin);
             Component.Destroy(panel);
         }
-
     }
 }

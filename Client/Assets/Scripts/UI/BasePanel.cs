@@ -34,7 +34,7 @@ namespace Client.UI
         }
 
         // 显示时
-        public virtual void OnShow(params Object[] para)        // params用来给函数传递不定长度的参数
+        public virtual void OnShow(params object[] args)        // params用来给函数传递不定长度的参数
         {
 
         }
