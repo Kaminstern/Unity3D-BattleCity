@@ -1,0 +1,58 @@
+syntax = "proto3";
+package General.Protos;
+
+option csharp_namespace = "General.Protos";
+
+// 查询战绩
+message MsgGetAchieve{
+	optional int32 win = 1;
+	optional int32 lost = 2;
+}
+
+// 房间信息
+message RoomInfo{
+	optional int32 id = 1;
+	optional int32 count = 2;
+	optional int32 status = 3;
+}
+
+// 请求房间列表
+message MsgGetRoomList{
+    repeated RoomInfo rooms = 1;
+}
+
+// 创建房间
+message MsgCreateRoom{
+    optional int32 result = 1;
+}
+
+// 进入房间
+message MsgEnterRoom{
+    optional int32 id = 1;
+    optional int32 result = 2;
+}
+
+// 玩家信息
+message PlayerInfo{
+    optional string id = 1;
+    optional int32 camp = 2;
+    optional int32 win = 3;
+    optional int32 lost = 4;
+    optional int32 isOwner = 5;
+}
+
+// 查询房间信息
+message MsgGetRoomInfo{
+    repeated PlayerInfo players = 1;
+}
+
+// 退出房间
+message MsgLeaveRoom{
+    optional int32 result = 1;
+}
+
+// 开始战斗
+message MsgStartBattle{
+    optional int32 result = 1;
+}
+
