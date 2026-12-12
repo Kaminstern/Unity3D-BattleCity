@@ -33,6 +33,11 @@ namespace Client.Entities
 
         public float hp = 100;
 
+        // 坦克所属玩家
+        public string id = "";
+        // 坦克所属阵营
+        public int camp = 0;
+
         public void Start()
         {
 

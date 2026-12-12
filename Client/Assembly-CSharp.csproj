@@ -56,14 +56,17 @@
     <Compile Include="Assets\Scripts\UI\TipPanel.cs" />
     <Compile Include="Assets\Scripts\Frameworks\NetManager.cs" />
     <Compile Include="Assets\Scripts\Generated\BattleMsg.cs" />
+    <Compile Include="Assets\Scripts\UI\ResultPanel.cs" />
     <Compile Include="Assets\Scripts\Frameworks\ResManager.cs" />
     <Compile Include="Assets\Scripts\UI\PanelManager.cs" />
     <Compile Include="Assets\Scripts\Generated\NotepadMsg.cs" />
+    <Compile Include="Assets\Scripts\Entities\SyncTank.cs" />
     <Compile Include="Assets\Scripts\Generated\RoomMsg.cs" />
     <Compile Include="Assets\Scripts\UI\RoomPanel.cs" />
     <Compile Include="Assets\Scripts\Components\CameraFollow.cs" />
     <Compile Include="Assets\Scripts\UI\RegisterPanel.cs" />
     <Compile Include="Assets\Scripts\Entities\CtrlTank.cs" />
+    <Compile Include="Assets\Scripts\Entities\BattleManager.cs" />
     <Compile Include="Assets\Scripts\Components\Bullet.cs" />
     <Compile Include="Assets\Scripts\Frameworks\ByteArray.cs" />
     <Compile Include="Assets\Scripts\Frameworks\MsgBase.cs" />

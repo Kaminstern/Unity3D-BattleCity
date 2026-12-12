@@ -1,3 +1,4 @@
+using Client.Entities;
 using Client.UI;
 using General.Protos;
 using Google.Protobuf;
@@ -18,6 +19,7 @@ namespace Client
             NetManager.AddMsgListener(typeof(MsgKick).FullName, OnMsgKick);
             // 初始化
             PanelManager.Init();
+            BattleManager.Init();
             // 打开登录面板
             PanelManager.Open<LoginPanel>();
         }
