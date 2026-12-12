@@ -69,6 +69,14 @@ public static class NetManager
         MsgBase.Register(MsgGetText.Parser);
         MsgBase.Register(MsgSaveText.Parser);
 
+        MsgBase.Register(MsgGetAchieve.Parser);
+        MsgBase.Register(MsgGetRoomList.Parser);
+        MsgBase.Register(MsgCreateRoom.Parser);
+        MsgBase.Register(MsgEnterRoom.Parser);
+        MsgBase.Register(MsgGetRoomInfo.Parser);
+        MsgBase.Register(MsgLeaveRoom.Parser);
+        MsgBase.Register(MsgStartBattle.Parser);
+
         MsgDispatcher.Register(MsgMove.Descriptor.FullName, MsgHandler.MsgMove);
 
         MsgDispatcher.Register(MsgPing.Descriptor.FullName, MsgHandler.MsgPing);
@@ -77,6 +85,13 @@ public static class NetManager
         MsgDispatcher.Register(MsgLogin.Descriptor.FullName, MsgHandler.MsgLogin);
         MsgDispatcher.Register(MsgGetText.Descriptor.FullName, MsgHandler.MsgGetText);
         MsgDispatcher.Register(MsgSaveText.Descriptor.FullName, MsgHandler.MsgSaveText);
+
+        MsgDispatcher.Register(MsgGetAchieve.Descriptor.FullName, MsgHandler.MsgGetAchieve);
+        MsgDispatcher.Register(MsgGetRoomList.Descriptor.FullName, MsgHandler.MsgGetRoomList);
+        MsgDispatcher.Register(MsgCreateRoom.Descriptor.FullName, MsgHandler.MsgCreateRoom);
+        MsgDispatcher.Register(MsgEnterRoom.Descriptor.FullName, MsgHandler.MsgEnterRoom);
+        MsgDispatcher.Register(MsgGetRoomInfo.Descriptor.FullName, MsgHandler.MsgGetRoomInfo);
+        MsgDispatcher.Register(MsgLeaveRoom.Descriptor.FullName, MsgHandler.MsgLeaveRoom);
     }
 
     // Accept回调

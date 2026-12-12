@@ -203,6 +203,14 @@ namespace Client
             MsgBase.Register(MsgKick.Parser);
             MsgBase.Register(MsgGetText.Parser);
             MsgBase.Register(MsgSaveText.Parser);
+
+            MsgBase.Register(MsgGetAchieve.Parser);
+            MsgBase.Register(MsgGetRoomList.Parser);
+            MsgBase.Register(MsgCreateRoom.Parser);
+            MsgBase.Register(MsgEnterRoom.Parser);
+            MsgBase.Register(MsgGetRoomInfo.Parser);
+            MsgBase.Register(MsgLeaveRoom.Parser);
+            MsgBase.Register(MsgStartBattle.Parser);
         }
 
         private static void ConnectCallback(IAsyncResult ar)

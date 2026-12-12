@@ -8,6 +8,13 @@ public partial class EventHandler
         // player下线
         if (cs.player != null)
         {
+            // 离开战场
+            int roomId = cs.player.roomId;
+            if(roomId >= 0)
+            {
+                Room room = RoomManager.GetRoom(roomId)!;
+                room.RemovePlayer(cs.player.id);
+            }
             Console.WriteLine($"保存: id={cs.player.id},data={cs.player.data.Text}");
             // 保存
             DbManager.UpdatePlayerData(cs.player.id, cs.player.data);
