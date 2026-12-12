@@ -90,16 +90,18 @@ namespace Client.UI
             if (msg.Result == 0)
             {
                 Debug.Log("登录成功");
-                // 进入游戏
-                // 添加坦克
-                GameObject tankObj = new GameObject("myTank");
-                CtrlTank ctrlTank = tankObj.AddComponent<CtrlTank>();
-                ctrlTank.Init("tankPrefab");
-                // 添加相机
-                tankObj.AddComponent<CameraFollow>();
+                // // 进入游戏
+                // // 添加坦克
+                // GameObject tankObj = new GameObject("myTank");
+                // CtrlTank ctrlTank = tankObj.AddComponent<CtrlTank>();
+                // ctrlTank.Init("tankPrefab");
+                // // 添加相机
+                // tankObj.AddComponent<CameraFollow>();
 
                 // 设置id
                 GameMain.id = msg.Id;
+                // 打开房间列表界面
+                PanelManager.Open<RoomListPanel>();
                 // 关闭登录界面
                 Close();
             }
