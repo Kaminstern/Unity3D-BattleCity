@@ -103,7 +103,7 @@ namespace Client.UI
             GameObject go = Instantiate(roomObj);
             go.transform.SetParent(content);
             go.SetActive(true);
-            go.transform.localScale = Vector3.zero;
+            go.transform.localScale = Vector3.one;
             // 获取组件
             Transform trans = go.transform;
             TMP_Text roomIdText = trans.Find("IdText").GetComponent<TMP_Text>();
@@ -122,6 +122,7 @@ namespace Client.UI
                 roomStatusText.text = "战斗中";
             }
             // 按钮事件
+            joinButton.name = roomIdText.text;
             joinButton.onClick.AddListener(delegate ()
             {
                 OnJoinClick(joinButton.name);               // 参数是按钮名字，即房间序号，客户端向服务端发MsgEnterRoom协议
@@ -172,7 +173,7 @@ namespace Client.UI
         {
             MsgCreateRoom msg = (MsgCreateRoom)msgBase;
             // 成功创建房间
-            if(msg.Result == 0)
+            if (msg.Result == 0)
             {
                 PanelManager.Open<TipPanel>("创建成功");
                 PanelManager.Open<RoomPanel>();

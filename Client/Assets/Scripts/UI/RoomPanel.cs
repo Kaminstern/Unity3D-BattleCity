@@ -81,7 +81,7 @@ namespace Client.UI
             // 创建物体
             GameObject go = Instantiate(playerObj);
             go.transform.SetParent(content);
-            go.transform.localScale = Vector3.zero;
+            go.transform.localScale = Vector3.one;
             go.SetActive(true);
 
             // 获取组件
