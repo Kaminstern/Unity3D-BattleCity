@@ -13,3 +13,31 @@ message MsgAttack{
 	optional string desc = 1;
 }
 
+// 坦克信息
+message TankInfo{
+	optional string id = 1;
+	optional int32 camp = 2;
+	optional int32 hp = 3;
+	optional float x = 4;
+	optional float y = 5;
+	optional float z = 6;
+	optional float ex = 7;
+	optional float ey = 8;
+	optional float ez = 9;
+}
+
+// 进入战场的信息
+message MsgEnterBattle{
+	repeated TankInfo tanks = 1;
+	optional int32 mapId = 2;
+}
+
+// 战斗结果
+message MsgBattleResult{
+	optional int32 winCamp = 1;
+}
+
+// 玩家退出
+message MsgLeaveBattle{
+	optional string id = 1;
+}
