@@ -13,7 +13,7 @@ namespace Client.Components
         // 偏移值（不让相机盯着坦克的底）
         public Vector3 offset = new Vector3(0, 5f, 0);
         // 相机移动速度
-        public float speed = 3f;
+        public float speed = 30f;
 
         public void Start()
         {
