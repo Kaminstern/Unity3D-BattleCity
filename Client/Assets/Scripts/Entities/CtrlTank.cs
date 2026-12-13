@@ -1,11 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
+using Client.Components;
+using General.Protos;
 using UnityEngine;
 
 namespace Client.Entities
 {
     public class CtrlTank : BaseTank
     {
+        // 上一次发送同步信息的时间
+        private float lastSendSyncTime = 0;
+        // 同步帧率
+        public static float syncInterval = 0.1f;
+
         public new void Update()
         {
             base.Update();
@@ -17,6 +24,9 @@ namespace Client.Entities
 
             // 开炮
             FireUpdate();
+
+            // 发送同步信息
+            SyncUpdate();
         }
 
         // 移动控制
@@ -67,7 +77,7 @@ namespace Client.Entities
             {
                 return;
             }
-            
+
             if (!Input.GetKey(KeyCode.Space))
             {
                 return;
@@ -76,7 +86,40 @@ namespace Client.Entities
             {
                 return;
             }
-            Fire();
+            Bullet bullet = Fire();
+            // 发送同步协议
+            MsgFire msg = new MsgFire
+            {
+                X = bullet.transform.position.x,
+                Y = bullet.transform.position.y,
+                Z = bullet.transform.position.z,
+                Ex = bullet.transform.eulerAngles.x,
+                Ey = bullet.transform.eulerAngles.y,
+                Ez = bullet.transform.eulerAngles.z,
+            };
+            NetManager.Send(msg);
+        }
+
+        public void SyncUpdate()
+        {
+            // 判断时间间隔
+            if (Time.time - lastSendSyncTime < syncInterval)
+            {
+                return;
+            }
+            lastSendSyncTime = Time.time;
+            // 发送同步协议
+            MsgSyncTank msg = new MsgSyncTank
+            {
+                X = transform.position.x,
+                Y = transform.position.y,
+                Z = transform.position.z,
+                Ex = transform.eulerAngles.x,
+                Ey = transform.eulerAngles.y,
+                Ez = transform.eulerAngles.z,
+                TurretY = turret.localEulerAngles.y,
+            };
+            NetManager.Send(msg);
         }
     }
 }
