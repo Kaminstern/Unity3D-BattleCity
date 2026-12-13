@@ -59,9 +59,11 @@ namespace Client.UI
         // 关闭面板
         public static void Close(string name)
         {
+            Debug.Log($"PanelManager.Close: {name}");
             // 没有打开
             if (!panels.ContainsKey(name))
             {
+                Debug.LogWarning($"PanelManager.Close: panel not found: {name}");
                 return;
             }
             BasePanel panel = panels[name];

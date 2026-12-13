@@ -143,9 +143,11 @@ namespace Client.UI
         public void OnMsgStartBattle(IMessage msgBase)
         {
             MsgStartBattle msg = (MsgStartBattle)msgBase;
+            Debug.Log($"收到了开始的消息 {msg.Result}");
             // 开战
             if (msg.Result == 0)
             {
+                Debug.Log("收到了开战消息");
                 Close();
             }
             else

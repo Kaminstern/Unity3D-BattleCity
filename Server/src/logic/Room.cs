@@ -27,14 +27,14 @@ public class Room
     public static float[,,] birthConfig = new float[2, 3, 6]
     {
         {// 阵营1出生点
-            {-85.8f, 3.8f, -33.8f, 0, 24.9f, 0f},
-            {-49.9f, 3.8f, -61.4f, 0, 21.4f, 0f},
-            {-6.2f, 3.8f, -70.7f, 0, 21.9f, 0f},
+            {-85.8f, 10f, -33.8f, 0, 24.9f, 0f},
+            {-49.9f, 10f, -61.4f, 0, 21.4f, 0f},
+            {-6.2f, 10f, -70.7f, 0, 21.9f, 0f},
         },
         {// 阵营2出生点
-            {150f, 178.9f, 33.8f, 0, -156.8f, 0f},
-            {105f, 216.5f, 33.8f, 0, -156.8f, 0f},
-            {52.0f, 239.2f, 33.8f, 0, -156.8f, 0f},
+            {150f, 10f, 178.9f, 0, -156.8f, 0f},
+            {105f, 10f, 216.5f, 0, -156.8f, 0f},
+            {52.0f, 10f, 239.2f, 0, -156.8f, 0f},
         }
     };
 
@@ -45,12 +45,12 @@ public class Room
     public void Update()
     {
         // 状态判断
-        if(status != Status.FIGHT)  // 不在战斗中，直接返回
+        if (status != Status.FIGHT)  // 不在战斗中，直接返回
         {
             return;
         }
         // 时间判断
-        if(Environment.TickCount64 - lastJudgTime < 10f)
+        if (Environment.TickCount64 - lastJudgTime < 10f)
         {
             return;
         }
@@ -58,15 +58,15 @@ public class Room
         // 胜负判断
         int winCamp = Judgment();
         // 未分出胜负
-        if(winCamp == 0)
+        if (winCamp == 0)
         {
             return;
         }
         status = Status.PREPARE;
-        foreach(string id in playerIds.Keys)
+        foreach (string id in playerIds.Keys)
         {
             Player player = PlayerManager.GetPlayer(id);
-            if(player.camp == winCamp)
+            if (player.camp == winCamp)
             {
                 player.data.Win++;
             }
@@ -159,7 +159,9 @@ public class Room
             Player player = PlayerManager.GetPlayer(id);
             msg.Tanks.Add(PlayerToTankInfo(player));
         }
+        Console.WriteLine($"[Battle] broadcast MsgEnterBattle, playerCount={playerIds.Count}");
         Broadcast(msg);
+        Console.WriteLine("[Battle] broadcast done");
         return true;
     }
 
@@ -299,6 +301,16 @@ public class Room
         {
             ownerId = SwitchOwner();
         }
+
+        // 战斗状态中玩家掉线，OnDisconnect的时候也会执行RemovePlayer
+        if (status == Status.FIGHT)
+        {
+            player.data.Lost++;             // 防止玩家快输掉时拔线，只要战斗中退出，视为输掉比赛
+            MsgLeaveBattle msg = new MsgLeaveBattle();
+            msg.Id = player.id;
+            Broadcast(msg);
+        }
+
         // 房间为空
         if (playerIds.Count == 0)
         {
@@ -363,6 +375,7 @@ public class Room
         foreach (string id in playerIds.Keys)
         {
             Player player = PlayerManager.GetPlayer(id);
+            Console.WriteLine($"[Battle] send MsgEnterBattle to {id}, player={(player != null)}");
             player.Send(msg);
         }
     }
