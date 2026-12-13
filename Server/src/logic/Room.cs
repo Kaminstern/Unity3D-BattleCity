@@ -38,6 +38,49 @@ public class Room
         }
     };
 
+    // 上一次判断结果的时间
+    private long lastJudgTime = 0;
+
+    // 定时更新
+    public void Update()
+    {
+        // 状态判断
+        if(status != Status.PREPARE)
+        {
+            return;
+        }
+        // 时间判断
+        if(Environment.TickCount64 - lastJudgTime < 10f)
+        {
+            return;
+        }
+        lastJudgTime = Environment.TickCount64;
+        // 胜负判断
+        int winCamp = Judgment();
+        // 未分出胜负
+        if(winCamp == 0)
+        {
+            return;
+        }
+        status = Status.PREPARE;
+        foreach(string id in playerIds.Keys)
+        {
+            Player player = PlayerManager.GetPlayer(id);
+            if(player.camp == winCamp)
+            {
+                player.data.Win++;
+            }
+            else
+            {
+                player.data.Lost++;
+            }
+        }
+        // 发送结果
+        MsgBattleResult msg = new MsgBattleResult();
+        msg.WinCamp = winCamp;                  // 客户端根据camp决定打开胜利还是失败的提示
+        Broadcast(msg);
+    }
+
     // 初始化位置
     private void SetBirthPos(Player player, int index)
     {
@@ -89,6 +132,12 @@ public class Room
             Ey = player.ey,
             Ez = player.ez,
         };
+    }
+
+    // 玩家操控的坦克是否死亡
+    public bool IsDie(Player player)
+    {
+        return player.hp <= 0;
     }
 
     // 开战
@@ -143,6 +192,43 @@ public class Room
             return false;
         }
         return true;
+    }
+
+    // 胜负判断
+    public int Judgment()
+    {
+        // 存活人数
+        int count1 = 0;
+        int count2 = 0;
+        foreach (string id in playerIds.Keys)
+        {
+            Player player = PlayerManager.GetPlayer(id);
+            if (!IsDie(player))
+            {
+                if (player.camp == 1)
+                {
+                    count1++;
+                }
+                if (player.camp == 2)
+                {
+                    count2++;
+                }
+            }
+        }
+
+        // 判断存活人数
+        if (count1 <= 0)
+        {
+            return 2;
+        }
+        else if (count2 <= 0)
+        {
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
     }
 
     // 添加玩家
