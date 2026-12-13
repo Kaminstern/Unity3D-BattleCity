@@ -33,8 +33,8 @@ namespace Client.Entities
             // 重置
             Reset();
             // 关闭面板
-            PanelManager.Close("RoomPanel");
-            PanelManager.Close("ResultPanel");
+            PanelManager.Close(typeof(RoomPanel).ToString());
+            PanelManager.Close(typeof(ResultPanel).ToString());
             // 产生坦克
             for (int i = 0; i < msg.Tanks.Count; i++)
             {
@@ -105,7 +105,7 @@ namespace Client.Entities
             MsgLeaveBattle msg = (MsgLeaveBattle)msgBase;
             // 查找那个离开的坦克，然后删除
             BaseTank tank = GetTank(msg.Id);
-            if(tank == null)
+            if (tank == null)
             {
                 return;
             }
@@ -148,7 +148,7 @@ namespace Client.Entities
             // 场景
             foreach (BaseTank tank in tanks.Values)
             {
-                MonoBehaviour.Destroy(tank);
+                MonoBehaviour.Destroy(tank.gameObject);
             }
             // 列表
             tanks.Clear();
