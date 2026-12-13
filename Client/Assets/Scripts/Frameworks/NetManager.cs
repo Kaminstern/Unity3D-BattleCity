@@ -211,6 +211,9 @@ namespace Client
             MsgBase.Register(MsgGetRoomInfo.Parser);
             MsgBase.Register(MsgLeaveRoom.Parser);
             MsgBase.Register(MsgStartBattle.Parser);
+            MsgBase.Register(MsgEnterBattle.Parser);
+            MsgBase.Register(MsgBattleResult.Parser);
+            MsgBase.Register(MsgLeaveBattle.Parser);
         }
 
         private static void ConnectCallback(IAsyncResult ar)
@@ -292,6 +295,9 @@ namespace Client
             // 解析协议体
             int bodyCount = bodyLength - nameCount;
             IMessage msg = MsgBase.Decode(protoName, readBuff.bytes, readBuff.readIdx, bodyCount);
+
+            Debug.Log($"[Net] recv: {protoName}");
+
             readBuff.readIdx += bodyCount;
             readBuff.CheckAndMoveBytes();
             // 将接收到的内容放到消息队列中

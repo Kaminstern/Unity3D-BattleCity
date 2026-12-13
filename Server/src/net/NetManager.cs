@@ -76,6 +76,9 @@ public static class NetManager
         MsgBase.Register(MsgGetRoomInfo.Parser);
         MsgBase.Register(MsgLeaveRoom.Parser);
         MsgBase.Register(MsgStartBattle.Parser);
+        MsgBase.Register(MsgEnterBattle.Parser);
+        MsgBase.Register(MsgBattleResult.Parser);
+        MsgBase.Register(MsgLeaveBattle.Parser);
 
         MsgDispatcher.Register(MsgMove.Descriptor.FullName, MsgHandler.MsgMove);
 
@@ -92,6 +95,7 @@ public static class NetManager
         MsgDispatcher.Register(MsgEnterRoom.Descriptor.FullName, MsgHandler.MsgEnterRoom);
         MsgDispatcher.Register(MsgGetRoomInfo.Descriptor.FullName, MsgHandler.MsgGetRoomInfo);
         MsgDispatcher.Register(MsgLeaveRoom.Descriptor.FullName, MsgHandler.MsgLeaveRoom);
+        MsgDispatcher.Register(MsgStartBattle.Descriptor.FullName, MsgHandler.MsgStartBattle);
     }
 
     // Accept回调
