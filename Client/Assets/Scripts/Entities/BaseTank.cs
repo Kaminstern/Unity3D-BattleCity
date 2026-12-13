@@ -12,7 +12,7 @@ namespace Client.Entities
         // 转向速度
         public float steer = 20;
         // 移动速度
-        public float speed = 3f;
+        public float speed = 30f;
 
         // 炮台旋转速度
         public float turretSpeed = 30f;
