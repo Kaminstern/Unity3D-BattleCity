@@ -214,6 +214,10 @@ namespace Client
             MsgBase.Register(MsgEnterBattle.Parser);
             MsgBase.Register(MsgBattleResult.Parser);
             MsgBase.Register(MsgLeaveBattle.Parser);
+
+            MsgBase.Register(MsgSyncTank.Parser);
+            MsgBase.Register(MsgFire.Parser);
+            MsgBase.Register(MsgHit.Parser);
         }
 
         private static void ConnectCallback(IAsyncResult ar)

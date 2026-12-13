@@ -1,0 +1,41 @@
+syntax = "proto3";
+package General.Protos;
+
+option csharp_namespace = "General.Protos";
+
+// 坦克位置同步信息
+message MsgSyncTank{
+	optional float x = 1;
+	optional float y = 2;
+	optional float z = 3;
+	optional float ex = 4;
+	optional float ey = 5;
+	optional float ez = 6;
+    optional float turretY = 7; // 炮台的旋转
+    optional string id = 8;     // 服务端补充是哪个坦克
+}
+
+// 开火协议
+message MsgFire{
+                                // 炮弹初始位置、旋转
+	optional float x = 1;
+	optional float y = 2;
+	optional float z = 3;
+	optional float ex = 4;
+	optional float ey = 5;
+	optional float ez = 6;
+    optional string id = 7;     // 服务端补充是哪个坦克
+}
+
+// 击中协议
+message MsgHit{
+    optional string targetId = 1;   // 击中谁
+                                    // 击中点
+    optional float x = 2;
+	optional float y = 3;
+	optional float z = 4;
+                                    // 服务端补充
+	optional string id = 5;         // 哪个坦克
+	optional int32 hp = 6;          // 被击中坦克血量
+	optional int32 damage = 7;      // 受到的伤害
+}

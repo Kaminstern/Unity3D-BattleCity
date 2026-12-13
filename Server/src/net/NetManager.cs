@@ -80,6 +80,10 @@ public static class NetManager
         MsgBase.Register(MsgBattleResult.Parser);
         MsgBase.Register(MsgLeaveBattle.Parser);
 
+        MsgBase.Register(MsgSyncTank.Parser);
+        MsgBase.Register(MsgFire.Parser);
+        MsgBase.Register(MsgHit.Parser);
+
         MsgDispatcher.Register(MsgMove.Descriptor.FullName, MsgHandler.MsgMove);
 
         MsgDispatcher.Register(MsgPing.Descriptor.FullName, MsgHandler.MsgPing);
