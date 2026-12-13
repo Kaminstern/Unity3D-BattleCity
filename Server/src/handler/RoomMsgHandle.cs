@@ -132,4 +132,39 @@ public partial class MsgHandler
         msg.Result = 0;
         player.Send(msg);
     }
+
+    // 请求开始战斗
+    public static void MsgStartBattle(ClientState c, IMessage msgBase)
+    {
+        MsgStartBattle msg = (MsgStartBattle)msgBase;
+        Player player = c.player;
+        if (player == null)
+        {
+            return;
+        }
+        Room? room = RoomManager.GetRoom(player.roomId);
+        if (room == null)
+        {
+            msg.Result = 1;
+            player.Send(msg);
+            return;
+        }
+        // 是否是房主
+        if (!room.isOwner(player))
+        {
+            msg.Result = 1;
+            player.Send(msg);
+            return;
+        }
+        // 开战
+        if (!room.StartBattle())
+        {
+            msg.Result = 1;
+            player.Send(msg);
+            return;
+        }
+        // 成功
+        msg.Result = 0;
+        player.Send(msg);
+    }
 }

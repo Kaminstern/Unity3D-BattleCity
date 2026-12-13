@@ -23,6 +23,128 @@ public class Room
     // 状态
     public Status status = Status.PREPARE;
 
+    // 出生点位置配置
+    public static float[,,] birthConfig = new float[2, 3, 6]
+    {
+        {// 阵营1出生点
+            {-85.8f, 3.8f, -33.8f, 0, 24.9f, 0f},
+            {-49.9f, 3.8f, -61.4f, 0, 21.4f, 0f},
+            {-6.2f, 3.8f, -70.7f, 0, 21.9f, 0f},
+        },
+        {// 阵营2出生点
+            {150f, 178.9f, 33.8f, 0, -156.8f, 0f},
+            {105f, 216.5f, 33.8f, 0, -156.8f, 0f},
+            {52.0f, 239.2f, 33.8f, 0, -156.8f, 0f},
+        }
+    };
+
+    // 初始化位置
+    private void SetBirthPos(Player player, int index)
+    {
+        int camp = player.camp;
+        player.x = birthConfig[camp - 1, index, 0];
+        player.y = birthConfig[camp - 1, index, 1];
+        player.z = birthConfig[camp - 1, index, 2];
+        player.ex = birthConfig[camp - 1, index, 3];
+        player.ey = birthConfig[camp - 1, index, 4];
+        player.ez = birthConfig[camp - 1, index, 5];
+    }
+
+    // 重置玩家战斗属性
+    private void ResetPlayers()
+    {
+        // 位置和旋转
+        int count1 = 0;
+        int count2 = 0;
+        foreach (string id in playerIds.Keys)
+        {
+            Player player = PlayerManager.GetPlayer(id);
+            if (player.camp == 1)
+            {
+                SetBirthPos(player, count1);         // 先计算了，再++，count从0开始
+                count1++;
+            }
+            else
+            {
+                SetBirthPos(player, count2);
+                count2++;
+            }
+            // 设置生命值
+            player.hp = 100;
+        }
+    }
+
+    // 将玩家数据转换为TankInfo
+    public TankInfo PlayerToTankInfo(Player player)
+    {
+        return new TankInfo
+        {
+            Camp = player.camp,
+            Id = player.id,
+            Hp = player.hp,
+            X = player.x,
+            Y = player.y,
+            Z = player.z,
+            Ex = player.ex,
+            Ey = player.ey,
+            Ez = player.ez,
+        };
+    }
+
+    // 开战
+    public bool StartBattle()
+    {
+        if (!CanStartBattle())
+        {
+            return false;
+        }
+
+        status = Status.FIGHT;
+        ResetPlayers();
+
+        // 返回数据
+        MsgEnterBattle msg = new MsgEnterBattle();
+        msg.MapId = 1;
+        foreach (string id in playerIds.Keys)
+        {
+            Player player = PlayerManager.GetPlayer(id);
+            msg.Tanks.Add(PlayerToTankInfo(player));
+        }
+        Broadcast(msg);
+        return true;
+    }
+
+    // 能否开战
+    public bool CanStartBattle()
+    {
+        // 已经战斗状态
+        if (status != Status.PREPARE)
+        {
+            return false;
+        }
+        // 统计每个阵营的玩家数
+        int count1 = 0;
+        int count2 = 0;
+        foreach (string id in playerIds.Keys)
+        {
+            Player player = PlayerManager.GetPlayer(id);
+            if (player.camp == 1)
+            {
+                count1++;
+            }
+            else
+            {
+                count2++;
+            }
+        }
+        // 每个阵营至少一名玩家
+        if (count1 < 1 || count2 < 1)
+        {
+            return false;
+        }
+        return true;
+    }
+
     // 添加玩家
     public bool AddPlayer(string id)
     {
