@@ -13,4 +13,9 @@ GameObject和Component是平级关系，不是一条继承路径上的`GameObjec
 
 每个 GameObject 有且仅有一个 `Transform` 组件，它是"必定存在"的特殊组件。`go.transform` 和挂在该物体上任意组件里的 `this.transform` 是 **同一个实例** 。
 
+用 `new` 是为了在派生类中定义一个与基类同名的 **新方法** ，隐藏基类方法，从而在 Unity 这种按方法名反射调用的场景下“替代”基类的 `Update` 行为，并且可以通过 `base.Update()` 手动调用基类实现。
+但它 **不是重写** ，不参与虚方法分派，也不改变通过基类引用调用时的行为
+
+Vector3.Lerp计算两个向量之间线性插值的方法，三个参数表示初始位置from、目标位置to和参数t，公式为from+(to-from)*t为Lerp的返回值。Quaternion.Lerp是计算两个旋转角度之间线性插值的方法
+
 ## 已经改造

@@ -18,6 +18,10 @@ namespace Client.Entities
             NetManager.AddMsgListener(typeof(MsgEnterBattle).FullName, OnMsgEnterBattle);
             NetManager.AddMsgListener(typeof(MsgBattleResult).FullName, OnMsgBattleResult);
             NetManager.AddMsgListener(typeof(MsgLeaveBattle).FullName, OnMsgLeaveBattle);
+
+            NetManager.AddMsgListener(typeof(MsgSyncTank).FullName, OnMsgSyncTank);
+            NetManager.AddMsgListener(typeof(MsgFire).FullName, OnMsgFire);
+            NetManager.AddMsgListener(typeof(MsgHit).FullName, OnMsgHit);
         }
 
         // 收到进入战斗协议
@@ -112,6 +116,58 @@ namespace Client.Entities
             // 删除坦克
             RemoveTank(msg.Id);
             MonoBehaviour.Destroy(tank.gameObject);
+        }
+
+        // 收到同步协议
+        public static void OnMsgSyncTank(IMessage msgBase)
+        {
+            MsgSyncTank msg = (MsgSyncTank)msgBase;
+            // 不同步自己
+            if (msg.Id == GameMain.id)
+            {
+                return;
+            }
+            // 查找坦克
+            SyncTank tank = (SyncTank)GetTank(msg.Id);
+            if (tank == null)
+            {
+                return;
+            }
+            // 移动同步
+            tank.SyncPos(msg);
+        }
+
+        // 收到开火协议
+        public static void OnMsgFire(IMessage msgBase)
+        {
+            MsgFire msg = (MsgFire)msgBase;
+            // 不同步自己
+            if (msg.Id == GameMain.id)
+            {
+                return;
+            }
+            // 查找坦克
+            SyncTank tank = (SyncTank)GetTank(msg.Id);
+            if (tank == null)
+            {
+                return;
+            }
+            // 开火
+            tank.SyncFire(msg);
+        }
+
+        // 收到击中协议
+        public static void OnMsgHit(IMessage msgBase)
+        {
+            MsgHit msg = (MsgHit)msgBase;
+            // 查找坦克
+            BaseTank tank = GetTank(msg.Id);
+            if (tank == null)
+            {
+                return;
+            }
+            // 被击中
+            tank.Attacked(msg.Damage);
         }
 
         // 添加坦克
