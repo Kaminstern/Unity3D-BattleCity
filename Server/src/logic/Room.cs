@@ -45,7 +45,7 @@ public class Room
     public void Update()
     {
         // 状态判断
-        if(status != Status.PREPARE)
+        if(status != Status.FIGHT)  // 不在战斗中，直接返回
         {
             return;
         }
