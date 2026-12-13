@@ -161,7 +161,7 @@ namespace Client.Entities
         {
             MsgHit msg = (MsgHit)msgBase;
             // 查找坦克
-            BaseTank tank = GetTank(msg.Id);
+            BaseTank tank = GetTank(msg.TargetId);
             if (tank == null)
             {
                 return;
