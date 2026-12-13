@@ -100,6 +100,10 @@ public static class NetManager
         MsgDispatcher.Register(MsgGetRoomInfo.Descriptor.FullName, MsgHandler.MsgGetRoomInfo);
         MsgDispatcher.Register(MsgLeaveRoom.Descriptor.FullName, MsgHandler.MsgLeaveRoom);
         MsgDispatcher.Register(MsgStartBattle.Descriptor.FullName, MsgHandler.MsgStartBattle);
+
+        MsgDispatcher.Register(MsgSyncTank.Descriptor.FullName, MsgHandler.MsgSyncTank);
+        MsgDispatcher.Register(MsgFire.Descriptor.FullName, MsgHandler.MsgFire);
+        MsgDispatcher.Register(MsgHit.Descriptor.FullName, MsgHandler.MsgHit);
     }
 
     // Accept回调
