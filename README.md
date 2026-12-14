@@ -18,4 +18,6 @@ GameObject和Component是平级关系，不是一条继承路径上的`GameObjec
 
 Vector3.Lerp计算两个向量之间线性插值的方法，三个参数表示初始位置from、目标位置to和参数t，公式为from+(to-from)*t为Lerp的返回值。Quaternion.Lerp是计算两个旋转角度之间线性插值的方法
 
+使用的状态同步，每隔一个时间间隔，上报自己的状态到服务端
+
 ## 已经改造
